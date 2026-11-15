@@ -1,17 +1,17 @@
 
 [
   {
-    "src": "images/kayak1.jpg",
+    "src": "images/kayak1.jpeg",
     "category": "kayaking",
     "alt": "Kayaking at Aronda"
   },
-  {
-    "src": "images/nature1.jpg",
+    {
+    "src": "images/nature1.jpeg",
     "category": "nature",
     "alt": "Beautiful nature at Aronda"
   },
-  {
-    "src": "images/adventure1.jpg",
+   {
+    "src": "images/adventure1.jpeg",
     "category": "adventure",
     "alt": "Aronda adventure"
   },
@@ -19,5 +19,46 @@
     "src": "images/group1.jpeg",
     "category": "group",
     "alt": "Group adventure at Aronda"
+  },
+
+
+
+
+
+
+   {
+    "src": "images/kayak2.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking adventure"
+  },
+   {
+    "src": "images/kayak3.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+   {
+    "src": "images/kayak4.jpg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+   {
+    "src": "images/kayak5.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+   {
+    "src": "images/kayak6.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+   {
+    "src": "images/kayak7.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/nature1.jpeg",
+    "category": "nature",
+    "alt": "Beautiful nature at Aronda"
   }
 ]
