@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#062c3c">
+<title>Aronda Kayak | Explore. Paddle. Discover.</title>
+<meta name="description" content="Explore Aronda, Maharashtra with unforgettable kayaking adventures.">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --navy:#062c3c;
+ --blue:#087eaa;
+ --cyan:#38c6d9;
+ --light:#eafaff;
+ --dark:#092c3b;
+ --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+
+header{
+ position:fixed;top:0;left:0;width:100%;z-index:1000;
+ padding:15px 7%;display:flex;justify-content:space-between;
+ align-items:center;background:#062c3ce8;backdrop-filter:blur(15px);
+ border-bottom:1px solid #ffffff20;
+}
+.logo{display:flex;align-items:center;gap:10px;color:white;font:800 23px Outfit}
+.logo-icon{width:42px;height:42px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:24px}
+nav{display:flex;align-items:center;gap:25px;color:white}
+nav a{font-size:14px;transition:.3s}
+nav a:hover{color:var(--cyan)}
+.nav-book,.btn{background:var(--cyan);color:var(--navy);padding:13px 23px;border:0;border-radius:30px;font-weight:800;display:inline-block;cursor:pointer;transition:.3s}
+.nav-book:hover,.btn:hover{background:white;transform:translateY(-3px)}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:28px;cursor:pointer}
+
+.hero{
+ min-height:100vh;display:flex;align-items:center;position:relative;
+ color:white;padding:145px 9% 90px;
+ background:linear-gradient(90deg,#021925dd,#021e4425),url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2000&q=90') center/cover;
+}
+.hero-content{max-width:720px}
+.tag{display:inline-block;padding:9px 17px;border:1px solid #ffffff80;border-radius:30px;color:#baf8ff;font-size:12px;letter-spacing:2px;margin-bottom:24px}
+.hero h1{font:800 clamp(48px,7vw,90px)/1.03 Outfit}
+.hero h1 span{color:var(--cyan)}
+.hero p{font-size:17px;line-height:1.8;color:#e1f4f8;max-width:550px;margin:25px 0 32px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.btn-outline{border:1px solid white;color:white;padding:13px 24px;border-radius:30px;display:inline-block}
+.btn-outline:hover{background:white;color:var(--navy)}
+.scroll-down{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:2px}
+
+section{padding:90px 8%}
+.section-heading{text-align:center;max-width:650px;margin:0 auto 48px}
+.eyebrow{color:var(--blue);font-size:12px;letter-spacing:3px;font-weight:800}
+.section-heading h2{font:800 clamp(32px,4vw,48px) Outfit;margin:12px 0}
+.section-heading p{color:#647b85;line-height:1.8}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-image{height:460px;border-radius:24px;overflow:hidden}
+.about-image img{width:100%;height:100%;object-fit:cover}
+.about-text h2{font:800 44px Outfit;margin:15px 0}
+.about-text p{color:#627781;line-height:1.9;margin-bottom:18px}
+
+.activities{background:var(--light)}
+.activity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.activity-card{background:white;border-radius:20px;overflow:hidden;transition:.35s;box-shadow:0 8px 30px #002d410f}
+.activity-card:hover{transform:translateY(-8px)}
+.activity-card img{width:100%;height:230px;object-fit:cover}
+.activity-info{padding:23px}
+.activity-info h3{font:700 22px Outfit;margin-bottom:10px}
+.activity-info p{color:#70818a;font-size:14px;line-height:1.7}
+
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feature{padding:28px 20px;text-align:center;border:1px solid #e1edf0;border-radius:18px}
+.feature-icon{font-size:37px;margin-bottom:15px}
+.feature h3{font:700 18px Outfit;margin-bottom:9px}
+.feature p{color:#74848c;font-size:13px;line-height:1.7}
+
+.gallery-section{background:var(--navy);color:white}
+.gallery-section .eyebrow{color:var(--cyan)}
+.gallery-section .section-heading p{color:#b4cbd3}
+.preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.preview-grid img{width:100%;height:220px;object-fit:cover;border-radius:14px;transition:.3s}
+.preview-grid img:hover{transform:scale(1.02)}
+.gallery-more{text-align:center;margin-top:30px}
+
+.booking{
+ background:linear-gradient(120deg,#087eaa,#062c3c);
+ color:white;text-align:center;
+}
+.booking h2{font:800 clamp(34px,5vw,55px) Outfit;margin:15px 0}
+.booking>p{color:#d8f4fa;margin:15px auto;line-height:1.8}
+.booking-form{
+ max-width:570px;margin:30px auto 0;padding:28px;
+ display:grid;grid-template-columns:1fr 1fr;gap:14px;
+ background:white;border-radius:20px;text-align:left;
+}
+.booking-form input,.booking-form select,.booking-form textarea{
+ width:100%;padding:15px;border:1px solid #d5e8ef;
+ border-radius:9px;background:white;color:var(--dark);outline:none;
+}
+.booking-form input:focus,.booking-form select:focus,.booking-form textarea:focus{border-color:var(--blue)}
+.booking-form textarea{grid-column:span 2;min-height:90px}
+.booking-form button{grid-column:span 2;width:100%}
+.booking-note{font-size:12px;color:#d8f4fa;margin-top:14px}
+
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.location-grid h2{font:800 40px Outfit;margin:12px 0}
+.location-grid p{color:#6b808a;line-height:1.9;margin-bottom:22px}
+.map-box{height:340px;border-radius:20px;overflow:hidden}
+.map-box iframe{width:100%;height:100%;border:0}
+
+footer{background:#031c29;color:white;padding:55px 8% 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:45px;margin-bottom:35px}
+footer p{color:#aac0c9;line-height:1.8;font-size:14px;margin-top:15px}
+footer h3{margin-bottom:18px;font-family:Outfit}
+footer ul{list-style:none}
+footer li{margin:12px 0;color:#aac0c9;font-size:14px}
+footer a:hover{color:var(--cyan)}
+.copyright{border-top:1px solid #284451;padding-top:20px;text-align:center;color:#94aeb9;font-size:12px}
+
+.whatsapp{
+ position:fixed;right:22px;bottom:22px;z-index:900;
+ width:58px;height:58px;border-radius:50%;
+ background:#25d366;color:white;display:grid;place-items:center;
+ font-size:29px;box-shadow:0 5px 20px #0003;
+}
+.reveal{opacity:0;transform:translateY(25px);transition:.8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:850px){
+ header{padding:13px 5%}
+ .menu-btn{display:block}
+ nav{display:none;position:absolute;top:70px;left:0;width:100%;background:var(--navy);padding:25px;flex-direction:column}
+ nav.open{display:flex}
+ .about,.location-grid{grid-template-columns:1fr}
+ .activity-grid{grid-template-columns:1fr 1fr}
+ .features-grid{grid-template-columns:1fr 1fr}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:550px){
+ section{padding:65px 6%}
+ .hero{padding:135px 7% 90px}
+ .hero h1{font-size:52px}
+ .activity-grid,.features-grid{grid-template-columns:1fr}
+ .preview-grid{grid-template-columns:1fr 1fr}
+ .preview-grid img{height:155px}
+ .about-image{height:310px}
+ .booking-form{grid-template-columns:1fr;padding:18px}
+ .booking-form textarea,.booking-form button{grid-column:span 1}
+ .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <a href="#home" class="logo"><span class="logo-icon">≈</span> ARONDA KAYAK</a>
+ <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+ <nav id="navigation">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#activities" onclick="closeMenu()">Experiences</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="#location" onclick="closeMenu()">Location</a>
+  <a href="#contact" class="nav-book" onclick="closeMenu()">Book Now ↗</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">🌊 YOUR NEXT ADVENTURE STARTS HERE</div>
+  <h1>Find Your<br>Own <span>Waves.</span></h1>
+  <p>Escape the ordinary. Experience the peaceful waters, beautiful nature and unforgettable kayaking adventures at Aronda, Maharashtra.</p>
+  <div class="hero-buttons">
+   <a href="#contact" class="btn">Book Your Adventure ↗</a>
+   <a href="#about" class="btn-outline">Discover Aronda</a>
+  </div>
+ </div>
+ <div class="scroll-down">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<section id="about">
+ <div class="about">
+  <div class="about-image reveal">
+   <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1000&q=85" alt="Water adventure">
+  </div>
+  <div class="about-text reveal">
+   <span class="eyebrow">DISCOVER OUR STORY</span>
+   <h2>More Than Just A Kayak Ride.</h2>
+   <p>Welcome to Aronda Kayak! Discover the charm of the Konkan coast, connect with nature and enjoy a memorable outdoor adventure.</p>
+   <p>Whether you're looking for a peaceful escape or a fun experience with friends and family, Aronda is a place to make special memories.</p>
+   <a href="#activities" class="btn">Explore Experiences ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="activities" id="activities">
+ <div class="section-heading">
+  <span class="eyebrow">MAKE MEMORIES</span>
+  <h2>Explore Our Experiences</h2>
+  <p>Discover the beauty of the water and enjoy an outdoor adventure.</p>
+ </div>
+ <div class="activity-grid">
+  <article class="activity-card">
+   <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=800&q=85" alt="Kayaking">
+   <div class="activity-info"><h3>Kayaking Adventure</h3><p>Discover the surroundings from a new perspective.</p></div>
+  </article>
+  <article class="activity-card">
+   <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=85" alt="Water">
+   <div class="activity-info"><h3>Nature Exploration</h3><p>Enjoy the peaceful atmosphere and beautiful natural scenery.</p></div>
+  </article>
+  <article class="activity-card">
+   <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85" alt="Adventure">
+   <div class="activity-info"><h3>Group Experiences</h3><p>Make memories with friends and family.</p></div>
+  </article>
+ </div>
+</section>
+
+<section>
+ <div class="section-heading">
+  <span class="eyebrow">THE ARONDA EXPERIENCE</span>
+  <h2>Why Choose Us?</h2>
+  <p>A memorable outdoor experience with nature at its heart.</p>
+ </div>
+ <div class="features-grid">
+  <div class="feature"><div class="feature-icon">🌊</div><h3>Beautiful Location</h3><p>Discover the charm of the Konkan coast.</p></div>
+  <div class="feature"><div class="feature-icon">🛶</div><h3>Fun Adventure</h3><p>A refreshing experience on the water.</p></div>
+  <div class="feature"><div class="feature-icon">🌿</div><h3>Nature & Peace</h3><p>Take a break and enjoy the outdoors.</p></div>
+  <div class="feature"><div class="feature-icon">📸</div><h3>Beautiful Memories</h3><p>Enjoy moments worth remembering.</p></div>
+ </div>
+</section>
+
+<section class="gallery-section" id="gallery">
+ <div class="section-heading">
+  <span class="eyebrow">OUR ADVENTURE</span>
+  <h2>Moments On The Water</h2>
+  <p>Explore the beauty of outdoor adventures.</p>
+ </div>
+ <div class="preview-grid">
+  <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=800&q=85" alt="Kayaking">
+  <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=85" alt="Ocean">
+  <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85" alt="Nature">
+ </div>
+ <div class="gallery-more"><a href="gallery.html" class="btn">View All Photos →</a></div>
+</section>
+
+<section class="booking" id="contact">
+ <span class="eyebrow" style="color:#b9f8ff">RESERVE YOUR ADVENTURE</span>
+ <h2>Book Your Kayak Experience</h2>
+ <p>Fill in your details. We'll contact you to confirm your booking.</p>
+
+ <form class="booking-form" id="bookingForm">
+  <input type="text" id="customerName" placeholder="Your Full Name" maxlength="80" required>
+  <input type="tel" id="customerPhone" placeholder="10 Digit Mobile Number" pattern="[0-9]{10}" maxlength="10" required>
+  <input type="date" id="bookingDate" required>
+  <select id="bookingTime" required>
+   <option value="">Preferred Time</option>
+   <option>Morning</option>
+   <option>Afternoon</option>
+   <option>Evening</option>
+  </select>
+  <input type="number" id="peopleCount" placeholder="Number of People" min="1" max="100" required>
+  <textarea id="bookingMessage" placeholder="Special requests (optional)" maxlength="500"></textarea>
+  <button type="submit" class="btn">Send Booking Request ↗</button>
+ </form>
+ <p class="booking-note">Your booking is a request and will be confirmed by our team.</p>
+</section>
+
+<section id="location">
+ <div class="location-grid">
+  <div>
+   <span class="eyebrow">COME FIND US</span>
+   <h2>Find Us In Aronda.</h2>
+   <p>Visit Aronda in the beautiful Sindhudurg region of Maharashtra and experience the Konkan coast.</p>
+   <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Aronda+Maharashtra">Get Directions ↗</a>
+  </div>
+  <div class="map-box">
+   <iframe src="https://maps.google.com/maps?q=Aronda%2C%20Maharashtra&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Aronda map"></iframe>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="footer-grid">
+  <div>
+   <a href="#home" class="logo"><span class="logo-icon">≈</span> ARONDA KAYAK</a>
+   <p>Explore. Paddle. Discover.<br>Experience the beauty of Aronda and the Konkan coast.</p>
+  </div>
+  <div>
+   <h3>Quick Links</h3>
+   <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#activities">Experiences</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+   </ul>
+  </div>
+  <div>
+   <h3>Connect With Us</h3>
+   <ul>
+    <li><a href="#contact">WhatsApp Booking</a></li>
+    <li><a href="#location">Our Location</a></li>
+   </ul>
+  </div>
+  
+ </div>
+ <div class="copyright">© <span id="year"></span> Aronda Kayak. All Rights Reserved.</div>
+</footer>
+
+<a class="whatsapp" href="#" onclick="bookWhatsApp(event)" aria-label="WhatsApp">☏</a>
+
+<script>
+// ==================================
+// ARONDA KAYAK WEBSITE SETTINGS
+// ==================================
+
+// Replace with your WhatsApp number.
+// India: 91 followed by your 10 digit number.
+const WHATSAPP_NUMBER = "919158581550";
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Set minimum booking date to today.
+const dateInput = document.getElementById("bookingDate");
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset()*60000)
+  .toISOString().split("T")[0];
+dateInput.min = localToday;
+
+function toggleMenu(){
+ document.getElementById("navigation").classList.toggle("open");
+}
+function closeMenu(){
+ document.getElementById("navigation").classList.remove("open");
+}
+
+function sendWhatsApp(message){
+ if(WHATSAPP_NUMBER.includes("X")){
+  alert("Please add your WhatsApp number in the website code first.");
+  return;
+ }
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function bookWhatsApp(event){
+ if(event) event.preventDefault();
+ sendWhatsApp("Hello Aronda Kayak! I would like to know more about your kayaking experiences and bookings.");
+}
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const date=document.getElementById("bookingDate").value;
+ const time=document.getElementById("bookingTime").value;
+ const people=document.getElementById("peopleCount").value;
+ const note=document.getElementById("bookingMessage").value.trim();
+
+ if(!/^[0-9]{10}$/.test(phone)){
+  alert("Please enter a valid 10 digit mobile number.");
+  return;
+ }
+ if(date<localToday){
+  alert("Please select today or a future date.");
+  return;
+ }
+
+ const message=`🌊 ARONDA KAYAK - BOOKING REQUEST
+
+Customer Name: ${name}
+Mobile Number: ${phone}
+Booking Date: ${date}
+Preferred Time: ${time}
+Number of People: ${people}
+
+Special Requests: ${note || "None"}
+
+Please contact me to confirm my booking.`;
+
+ sendWhatsApp(message);
+});
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
+ 

@@ -1,0 +1,23 @@
+
+[
+  {
+    "src": "images/kayak1.jpg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/nature1.jpg",
+    "category": "nature",
+    "alt": "Beautiful nature at Aronda"
+  },
+  {
+    "src": "images/adventure1.jpg",
+    "category": "adventure",
+    "alt": "Aronda adventure"
+  },
+   {
+    "src": "images/group1.jpeg",
+    "category": "group",
+    "alt": "Group adventure at Aronda"
+  }
+]
