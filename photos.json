@@ -23,37 +23,158 @@
 
 
 
-
-
-
-   {
+  {
     "src": "images/kayak2.jpeg",
     "category": "kayaking",
     "alt": "Kayaking adventure"
   },
-   {
+  {
     "src": "images/kayak3.jpeg",
     "category": "kayaking",
     "alt": "Kayaking at Aronda"
   },
-   {
-    "src": "images/kayak4.jpg",
+  {
+    "src": "images/kayak4.jpeg",
     "category": "kayaking",
     "alt": "Kayaking at Aronda"
   },
-   {
+  {
     "src": "images/kayak5.jpeg",
     "category": "kayaking",
     "alt": "Kayaking at Aronda"
   },
-   {
+  {
     "src": "images/kayak6.jpeg",
     "category": "kayaking",
     "alt": "Kayaking at Aronda"
   },
-   {
+  {
     "src": "images/kayak7.jpeg",
     "category": "kayaking",
     "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak8.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak9.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak10.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak11.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak12.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak13.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak14.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak15.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak16.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak17.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak18.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak19.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak20.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak21.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak22.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak23.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak24.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+  {
+    "src": "images/kayak25.jpeg",
+    "category": "kayaking",
+    "alt": "Kayaking at Aronda"
+  },
+
+
+
+
+  {
+    "src": "images/nature2.jpeg",
+    "category": "nature",
+    "alt": "Nature at Aronda"
+  },
+  {
+    "src": "images/nature3.jpeg",
+    "category": "nature",
+    "alt": "Nature at Aronda"
+  },
+  {
+    "src": "images/nature4.jpeg",
+    "category": "nature",
+    "alt": "Nature at Aronda"
+  },
+  
+
+
+
+  
+  {
+    "src": "images/group2.jpeg",
+    "category": "group",
+    "alt": "Group adventure at Aronda"
+  },
+  {
+    "src": "images/group3.jpeg",
+    "category": "group",
+    "alt": "Group adventure at Aronda"
   }
 ]

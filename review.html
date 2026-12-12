@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#062c3c">
+<title>Review Aronda Kayak</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#062c3c;--blue:#087eaa;--cyan:#38c6d9;--light:#eafaff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:linear-gradient(160deg,#087eaa,#062c3c);min-height:100vh;display:flex;justify-content:center;padding:20px 16px calc(30px + env(safe-area-inset-bottom,0px));color:var(--navy)}
+.card{width:100%;max-width:460px;background:#fff;border-radius:22px;padding:26px 22px;align-self:flex-start;margin-top:10px}
+.logo{display:block;height:64px;margin:0 auto 10px}
+h1{font:800 26px Outfit;text-align:center}
+.sub{text-align:center;color:#5d7782;margin:6px 0 22px;line-height:1.5}
+.step{display:none}.step.on{display:block}
+.stars{display:flex;justify-content:center;gap:6px;margin-bottom:6px}
+.stars button{background:none;border:0;font-size:46px;line-height:1;cursor:pointer;color:#cfdde2;padding:2px}
+.stars button.lit{color:#f5b301}
+.label{font-weight:700;margin:18px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #cfe3ea;background:#fff;color:var(--navy);padding:10px 14px;border-radius:30px;font-weight:500;cursor:pointer}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+textarea{width:100%;min-height:150px;padding:14px;border:1.5px solid #cfe3ea;border-radius:12px;font:inherit;line-height:1.6;resize:vertical;color:var(--navy)}
+textarea:focus{outline:3px solid #38c6d966;border-color:var(--blue)}
+.btn{display:block;width:100%;border:0;border-radius:30px;padding:15px;font:700 16px 'DM Sans';cursor:pointer;margin-top:14px;background:var(--cyan);color:var(--navy)}
+.btn.alt{background:#eafaff;color:var(--blue)}
+.btn:focus-visible,.chip:focus-visible,.stars button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.note{font-size:13px;color:#6a828c;text-align:center;margin-top:14px;line-height:1.5}
+.ok{text-align:center;font-weight:700;color:#0a7a45;margin-top:12px;min-height:22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="images/logo.png" alt="Aronda Kayak">
+  <h1>How was your kayaking?</h1>
+  <p class="sub">Your review helps other travellers find us. It takes less than a minute.</p>
+
+  <!-- STEP 1: stars -->
+  <section class="step on" id="s1">
+    <div class="stars" id="stars" role="radiogroup" aria-label="Rating">
+      <button type="button" data-v="1" aria-label="1 star">★</button>
+      <button type="button" data-v="2" aria-label="2 stars">★</button>
+      <button type="button" data-v="3" aria-label="3 stars">★</button>
+      <button type="button" data-v="4" aria-label="4 stars">★</button>
+      <button type="button" data-v="5" aria-label="5 stars">★</button>
+    </div>
+    <p class="note">Tap a star to start</p>
+  </section>
+
+  <!-- STEP 2: what stood out + generated review -->
+  <section class="step" id="s2">
+    <p class="label" id="chipLabel">What did you enjoy? (pick any)</p>
+    <div class="chips" id="chips"></div>
+
+    <p class="label">Your review (you can edit it)</p>
+    <textarea id="text" aria-label="Your review"></textarea>
+    <button type="button" class="btn alt" id="again">Write another version</button>
+    <button type="button" class="btn" id="go">Copy &amp; open Google reviews</button>
+    <p class="ok" id="ok" role="status"></p>
+    <p class="note">Google opens in a new tab. Long-press the review box and tap Paste, then press Post.</p>
+  </section>
+</main>
+
+<script>
+// ===== SETTINGS =====
+const GOOGLE_REVIEW_URL = "https://g.page/r/CUYO5b19HnOTEBI/review";
+
+// ===== CONTENT =====
+const TOPICS = {
+  "Kayaking ride":   ["The kayaking ride was smooth and relaxing", "We loved paddling on the calm water", "The kayak ride was a great experience"],
+  "Beautiful scenery":["The scenery around Aronda is beautiful", "The views of the water and the Konkan coast were stunning", "The nature and surroundings are so peaceful"],
+  "Friendly staff":  ["The staff were friendly and helpful", "The team was polite and guided us well", "Everyone at Aronda Kayak was welcoming"],
+  "Safe & well guided":["We felt safe with the life jackets and the safety briefing", "Safety instructions were clear, so even beginners felt comfortable", "Good guidance and proper safety gear throughout"],
+  "Family fun":      ["Perfect for family time", "Our whole family had a great time", "Kids and adults all enjoyed it"],
+  "Friends & group": ["Great plan with friends", "We went as a group and had so much fun", "A fun outing for a group of friends"],
+  "Value for money": ["Good value for money", "Worth every rupee", "Reasonable price for the experience"]
+};
+const OPENERS = {
+  5: ["Wonderful experience at Aronda Kayak!", "Highly recommended!", "Had an amazing time at Aronda Kayak!"],
+  4: ["Really enjoyed our time at Aronda Kayak.", "Great experience at Aronda Kayak.", "Had a good time at Aronda Kayak."]
+};
+const CLOSERS = {
+  5: ["Will definitely come again. Do not miss it if you are in Sindhudurg!", "A must-do when you visit Aronda. Thank you, team!", "Highly recommend it to anyone visiting the Konkan coast."],
+  4: ["Would recommend it if you are visiting Aronda.", "A nice activity to try on the Konkan coast.", "Thank you, team, we enjoyed it."]
+};
+
+let rating = 0, picked = new Set(), lastIdx = -1;
+const $ = id => document.getElementById(id);
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+
+function buildChips(){
+  const box = $("chips"); box.innerHTML = "";
+  Object.keys(TOPICS).forEach(name => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = name;
+    b.setAttribute("aria-pressed","false");
+    b.onclick = () => {
+      picked.has(name) ? picked.delete(name) : picked.add(name);
+      b.classList.toggle("on", picked.has(name));
+      b.setAttribute("aria-pressed", picked.has(name));
+      generate();
+    };
+    box.appendChild(b);
+  });
+}
+
+function generate(){
+  if (rating <= 3){ return; }               // low ratings: customer writes their own words
+  const r = rating === 5 ? 5 : 4;
+  const names = [...picked];
+  const parts = [pick(OPENERS[r])];
+  const used = names.length ? names : ["Kayaking ride","Beautiful scenery"];
+  used.slice(0,4).forEach(n => parts.push(pick(TOPICS[n]) + "."));
+  parts.push(pick(CLOSERS[r]));
+  $("text").value = parts.join(" ");
+}
+
+document.querySelectorAll("#stars button").forEach(btn => {
+  btn.onclick = () => {
+    rating = +btn.dataset.v;
+    document.querySelectorAll("#stars button").forEach(b => b.classList.toggle("lit", +b.dataset.v <= rating));
+    $("s1").classList.remove("on"); $("s2").classList.add("on");
+    if (rating <= 3){
+      $("chipLabel").textContent = "We're sorry it wasn't perfect. Tell us what happened:";
+      $("chips").style.display = "none"; $("again").style.display = "none";
+      $("text").value = ""; $("text").placeholder = "Write what you experienced, in your own words.";
+    } else {
+      $("chipLabel").textContent = "What did you enjoy? (pick any)";
+      $("chips").style.display = "flex"; $("again").style.display = "block";
+      buildChips(); picked.clear(); generate();
+    }
+    $("text").focus({preventScroll:true});
+  };
+});
+
+$("again").onclick = generate;
+
+$("go").onclick = async () => {
+  const t = $("text").value.trim();
+  if (!t){ $("ok").textContent = "Please write or pick a review first."; return; }
+  let copied = false;
+  try { await navigator.clipboard.writeText(t); copied = true; }
+  catch(e){
+    $("text").select();
+    try { copied = document.execCommand("copy"); } catch(_){}
+  }
+  $("ok").textContent = copied ? "Review copied. Paste it on Google." : "Press and hold the text to copy it, then open Google.";
+  window.open(GOOGLE_REVIEW_URL, "_blank", "noopener");
+};
+</script>
+</body>
+</html>
+
